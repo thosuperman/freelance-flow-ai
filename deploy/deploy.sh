@@ -22,6 +22,13 @@ for arg in "$@"; do
   esac
 done
 
+if (( SETUP )) && [[ "$SHARED_HOST" == 1 ]]; then
+  # server-setup.sh restarts Docker and replaces the crontab: on the shared host that would restart
+  # every other app too. Prepare a shared host by hand instead (docs/deployment/AWS_LIGHTSAIL.md).
+  echo "--setup is disabled on the shared host ($INSTANCE_NAME)" >&2
+  exit 2
+fi
+
 HOST=$(deploy_host)
 TAG="$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- . ':!docs' ':!submission' || echo "-dirty")-$(date -u +%Y%m%d%H%M)"
 IMAGE="freelanceflow-app:$TAG"

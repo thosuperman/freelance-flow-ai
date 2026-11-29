@@ -83,7 +83,7 @@ See [submission/release-checklist.md](submission/release-checklist.md) for the h
 
 - ✅ Implemented and covered by automated tests: the whole workflow, authorization boundaries, payment idempotency, webhook verification paths and reconciliation.
 - ✅ **Verified live on 2026-11-07:** Claude extraction, proposal drafting and scope detection against the real API, and a genuine PayPal Sandbox checkout. In that checkout the $450.00 capture was confirmed with PayPal's API, and both webhooks were delivered, signature-verified and processed once. Details are in [docs/PAYPAL_INTEGRATION.md](docs/PAYPAL_INTEGRATION.md#manual-sandbox-verification) and [docs/AI_DESIGN.md](docs/AI_DESIGN.md#verification-status).
-- ✅ Deployed at **https://freelanceflow.hayaix.tech** (AWS Lightsail, us-east-1) with live Claude and PayPal Sandbox. See [docs/deployment/](docs/deployment/).
+- ✅ Deployed at **https://freelanceflow.hayaix.tech** (AWS Lightsail, Tokyo, shared host) with live Claude and PayPal Sandbox. See [docs/deployment/](docs/deployment/).
 - Approvals are recorded as auditable consent; they are **not** qualified electronic signatures.
 - Single freelancer per workspace. Teams, organizations, subscriptions, other payment providers and other languages are architectural extension points, not features.
 

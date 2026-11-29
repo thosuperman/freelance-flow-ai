@@ -1,6 +1,6 @@
 # Deployment
 
-**Live:** https://freelanceflow.hayaix.tech, running on one Amazon Lightsail instance in `us-east-1` (USD 12/month) with Caddy, the Next.js app and PostgreSQL in Docker Compose.
+**Live:** https://freelanceflow.hayaix.tech, running on the shared Amazon Lightsail host `hayaix-tokyo` (Tokyo) with the Next.js app and PostgreSQL in Docker Compose behind the host's Caddy. Until 2026-11-29 it had its own instance in `us-east-1`.
 
 The full runbook is in [docs/deployment/](deployment/):
 

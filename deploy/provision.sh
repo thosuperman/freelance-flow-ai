@@ -10,6 +10,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source deploy/config.sh
 
+if [[ "$SHARED_HOST" == 1 ]]; then
+  echo "SHARED_HOST=1: the app runs on the shared host $INSTANCE_NAME, which this script must not change" >&2
+  echo "(it would rewrite that host's firewall). For a dedicated instance see deploy/config.sh." >&2
+  exit 1
+fi
+
 log() { printf '\n==> %s\n' "$*"; }
 
 log "AWS identity"

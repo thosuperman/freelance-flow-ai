@@ -27,7 +27,7 @@ docker compose -f compose.prod.yml --env-file .env.production run --rm migrate
 Backups contain everything in the database, including client names, emails and conversations pasted into projects. Don't copy them anywhere public. To take one off the server:
 
 ```bash
-scp -i ~/.ssh/freelanceflow-prod ubuntu@184.195.111.183:/opt/freelanceflow/backups/<file>.dump .
+scp -i ~/.ssh/hayaix_lightsail ubuntu@freelanceflow.hayaix.tech:/opt/freelanceflow/backups/<file>.dump .
 ```
 
 **Limitation:** backups live on the same disk as the database, so they protect against bad migrations and mistakes, not against losing the instance. For that, copy a dump off the server, or enable Lightsail snapshots (paid; needs approval).

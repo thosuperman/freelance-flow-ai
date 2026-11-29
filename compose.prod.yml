@@ -67,6 +67,9 @@ services:
       db:
         condition: service_healthy
     mem_limit: 900m
+    # Loopback only. On the shared host the host Caddy proxies APP_DOMAIN to APP_PUBLISH.
+    ports:
+      - "${APP_PUBLISH:-127.0.0.1:3000}:3000"
     # `data` reaches PostgreSQL; `web` reaches Caddy and the internet (Claude, PayPal).
     networks: [data, web]
     logging: *logging

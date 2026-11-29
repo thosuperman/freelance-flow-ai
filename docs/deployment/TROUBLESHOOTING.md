@@ -3,7 +3,7 @@
 All server commands assume:
 
 ```bash
-ssh -i ~/.ssh/freelanceflow-prod ubuntu@184.195.111.183
+ssh -i ~/.ssh/hayaix_lightsail ubuntu@freelanceflow.hayaix.tech
 cd /opt/freelanceflow
 alias dc='docker compose -f compose.prod.yml --env-file .env.production'
 ```
@@ -25,7 +25,7 @@ The database is unreachable. Check `dc ps db` and `dc logs --tail 50 db`. If the
 
 ## Certificate errors
 
-- `dig +short freelanceflow.hayaix.tech` must return `184.195.111.183`.
+- `dig +short freelanceflow.hayaix.tech` must return the address of the static IP `hayaix-prod-ip`.
 - `dc logs caddy | grep -i -E 'error|acme'`.
 - Ports 80 and 443 must be open in the Lightsail firewall.
 - The `hayaix.tech` CAA record must still allow `letsencrypt.org`.

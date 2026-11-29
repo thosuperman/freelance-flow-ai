@@ -48,7 +48,11 @@ echo "==> Migrations (prisma migrate deploy; never resets data)"
 dc run --rm migrate
 
 echo "==> Starting $NEW_IMAGE"
-dc up -d app caddy
+if grep -qE '^SHARED_HOST="?1"?$' "$ENV_FILE"; then
+  dc up -d app          # shared host: the host's own Caddy serves APP_DOMAIN
+else
+  dc up -d app caddy
+fi
 if wait_healthy; then
   echo "==> Healthy: $NEW_IMAGE"
   # Keep the three most recent app images for rollback; remove older ones.

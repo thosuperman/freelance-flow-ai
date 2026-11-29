@@ -34,7 +34,7 @@ Set by `compose.prod.yml`, not the env file: `NODE_ENV=production`, `DATABASE_UR
 ## Changing a value
 
 ```bash
-ssh -i ~/.ssh/freelanceflow-prod ubuntu@184.195.111.183
+ssh -i ~/.ssh/hayaix_lightsail ubuntu@freelanceflow.hayaix.tech
 cd /opt/freelanceflow && nano .env.production
 docker compose -f compose.prod.yml --env-file .env.production up -d app   # recreates the app with the new env
 ```

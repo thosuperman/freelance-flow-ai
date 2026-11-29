@@ -47,7 +47,7 @@ The same flow was fully verified against Sandbox from the local build on 2026-11
 ## Checking a production payment
 
 ```bash
-ssh -i ~/.ssh/freelanceflow-prod ubuntu@184.195.111.183
+ssh -i ~/.ssh/hayaix_lightsail ubuntu@freelanceflow.hayaix.tech
 cd /opt/freelanceflow
 docker compose -f compose.prod.yml --env-file .env.production exec db psql -U freelanceflow -d freelanceflow -c \
   'select "eventType", verified, status, "receivedAt" from "WebhookEvent" order by "receivedAt" desc limit 5;'

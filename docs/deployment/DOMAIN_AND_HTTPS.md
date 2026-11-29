@@ -7,7 +7,7 @@
 One record was added by [deploy/provision.sh](../../deploy/provision.sh) with `UPSERT` on that single name. No existing records (root, `www`, `kiseki`, mail, DKIM, DMARC, CAA) were modified.
 
 ```text
-freelanceflow.hayaix.tech.  300  IN  A  184.195.111.183
+freelanceflow.hayaix.tech.  60  IN  A  <static IP hayaix-prod-ip>   (shared host hayaix-tokyo since 2026-11-29)
 ```
 
 Check it:

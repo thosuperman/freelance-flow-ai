@@ -2,7 +2,7 @@
 
 ## Deploy a new version
 
-From a clean checkout on the admin machine (Docker running, `~/.ssh/freelanceflow-prod` present, AWS profile `hayaitech` configured):
+From a clean checkout on the admin machine (Docker running, `~/.ssh/hayaix_lightsail` present, AWS profile `hayaitech` configured):
 
 ```bash
 deploy/deploy.sh
@@ -31,7 +31,7 @@ Run the integration and end-to-end tests (`npm run test:integration`, `npm run t
 ## Roll back
 
 ```bash
-ssh -i ~/.ssh/freelanceflow-prod ubuntu@184.195.111.183
+ssh -i ~/.ssh/hayaix_lightsail ubuntu@freelanceflow.hayaix.tech
 cd /opt/freelanceflow
 ./rollback.sh                              # back to the previous image
 docker images freelanceflow-app            # list images still on the host
